@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Dashboard Étudiant";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Bienvenue @User.Identity.Name</h1>
+    
+    <!-- Informations étudiant -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Mes informations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p><strong>Nom complet:</strong> @User.Identity.Name</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>Email:</strong> @User.Identity.Name</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>Rôle:</strong> <span class="badge bg-info">Délégué</span></p>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-2">
+                        <i class="bi bi-star-fill"></i> <strong>Rôle spécial:</strong> Vous êtes le délégué de la classe
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Actions rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="@Url.Action("EmploiTemps")" class="btn btn-outline-primary btn-lg w-100 mb-2">
+                                <i class="bi bi-calendar"></i><br>
+                                Emploi du temps
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("Presences")" class="btn btn-outline-success btn-lg w-100 mb-2">
+                                <i class="bi bi-check-circle"></i><br>
+                                Mes présences
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("FichePresenceClasse", "Delegue")" class="btn btn-outline-warning btn-lg w-100 mb-2">
+                                <i class="bi bi-clipboard-data"></i><br>
+                                Présence classe
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="@Url.Action("StatistiquesClasse", "Delegue")" class="btn btn-outline-info btn-lg w-100 mb-2">
+                                <i class="bi bi-graph-up"></i><br>
+                                Statistiques
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emploi du temps de la semaine -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Emploi du temps - Semaine @DateTime.Now.ToString("dd/MM/yyyy")</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr class="text-center">
+                                    <th>Jour</th>
+                                    <th>8h-10h</th>
+                                    <th>10h-12h</th>
+                                    <th>14h-16h</th>
+                                    <th>16h-18h</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Lundi</strong><br>@DateTime.Today.AddDays(1).ToString("dd/MM")</td>
+                                    <td class="table-primary">
+                                        <strong>Génie Logiciel</strong><br>
+                                        Amphithéâtre<br>
+                                        <span class="badge bg-primary">Cours</span>
+                                    </td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-secondary text-center">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mardi</strong><br>@DateTime.Today.AddDays(2).ToString("dd/MM")</td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-success">
+                                        <strong>Base de données</strong><br>
+                                        Salle d'info<br>
+                                        <span class="badge bg-success">TP</span>
+                                    </td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-secondary text-center">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mercredi</strong><br>@DateTime.Today.AddDays(3).ToString("dd/MM")</td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-secondary text-center">-</td>
+                                    <td class="table-warning">
+                                        <strong>Algorithmique</strong><br>
+                                        Salle de TP<br>
+                                        <span class="badge bg-warning">TD</span>
+                                    </td>
+                                    <td class="table-secondary text-center">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques personnelles -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h2>95%</h2>
+                    <p>Taux de présence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h2>@DateTime.Now.Day</h2>
+                    <p>Jours de cours ce mois</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-info text-white">
+                <div class="card-body text-center">
+                    <h2>1</h2>
+                    <p>Absence(s)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h2>5</h2>
+                    <p>Prochaines sessions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

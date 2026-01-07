@@ -1,0 +1,116 @@
+@model List<ClassFlow.Models.PresenceEnseignant>
+@{
+    ViewData["Title"] = "Mes notations";
+    var delegue = ViewBag.Delegue as ApplicationUser;
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Mes notations des enseignants</h1>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Historique de mes notations</h5>
+                    <small class="text-light">@Model.Count notations enregistrées</small>
+                </div>
+                <div class="card-body">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date notation</th>
+                                        <th>Enseignant</th>
+                                        <th>Session</th>
+                                        <th>Présence</th>
+                                        <th>Ponctualité</th>
+                                        <th>Note</th>
+                                        <th>Commentaire</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var notation in Model)
+                                    {
+                                        <tr>
+                                            <td>@notation.DateNotation.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                <strong>@notation.Enseignant?.FullName</strong><br>
+                                                <small>@notation.Enseignant?.Specialite</small>
+                                            </td>
+                                            <td>
+                                                @notation.Session?.Date.ToString("dd/MM/yyyy")<br>
+                                                <small>@notation.Session?.Matiere</small>
+                                            </td>
+                                            <td>
+                                                @if (notation.EstPresent)
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle"></i> Présent
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">
+                                                        <i class="bi bi-x-circle"></i> Absent
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (notation.ALEheure)
+                                                {
+                                                    <span class="badge bg-success">À l'heure</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">En retard</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="rating-display">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <span class="star @(i <= notation.NoteDelegue ? "active" : "")">★</span>
+                                                    }
+                                                    <small class="ms-2">(@notation.NoteDelegue/5)</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(notation.Commentaire))
+                                                {
+                                                    <small>@notation.Commentaire</small>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Vous n'avez pas encore noté d'enseignants.
+                            <a href="@Url.Action("NoterEnseignants")" class="alert-link">Commencer à noter</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rating-display .star {
+        color: #ccc;
+        font-size: 1.2rem;
+    }
+    .rating-display .star.active {
+        color: #FFD700;
+    }
+</style>

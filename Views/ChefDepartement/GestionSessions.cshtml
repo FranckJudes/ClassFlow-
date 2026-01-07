@@ -1,0 +1,213 @@
+@{
+    ViewData["Title"] = "Gestion des Sessions";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Gestion des Sessions</h1>
+    
+    <!-- Actions rapides -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Créer une nouvelle session</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Heure début</label>
+                                    <input type="time" class="form-control" value="08:00">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Heure fin</label>
+                                    <input type="time" class="form-control" value="10:00">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Type de session</label>
+                                    <select class="form-control">
+                                        <option value="Cours">Cours</option>
+                                        <option value="TD">TD</option>
+                                        <option value="TP">TP</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label class="form-label">Salle</label>
+                                    <select class="form-control">
+                                        <option value="Amphithéâtre">Amphithéâtre</option>
+                                        <option value="Salle d'information">Salle d'information</option>
+                                        <option value="Salle de TP">Salle de TP</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Matière</label>
+                                    <input type="text" class="form-control" placeholder="Ex: Génie Logiciel">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Enseignant</label>
+                                    <select class="form-control">
+                                        <option value="">Sélectionnez un enseignant</option>
+                                        <option value="1">M. Admin</option>
+                                        <option value="2">Mme. Smith</option>
+                                        <option value="3">M. Johnson</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-calendar-plus"></i> Créer la session
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des sessions -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Liste des Sessions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Heures</th>
+                                    <th>Salle</th>
+                                    <th>Type</th>
+                                    <th>Matière</th>
+                                    <th>Enseignant</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>@DateTime.Today.AddDays(1).ToString("dd/MM/yyyy")</td>
+                                    <td>8h - 10h</td>
+                                    <td>Amphithéâtre</td>
+                                    <td><span class="badge bg-primary">Cours</span></td>
+                                    <td>Génie Logiciel</td>
+                                    <td>M. Admin</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info"><i class="bi bi-eye"></i></button>
+                                        <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>@DateTime.Today.AddDays(2).ToString("dd/MM/yyyy")</td>
+                                    <td>11h - 13h</td>
+                                    <td>Salle d'information</td>
+                                    <td><span class="badge bg-success">TP</span></td>
+                                    <td>Base de données</td>
+                                    <td>M. Admin</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info"><i class="bi bi-eye"></i></button>
+                                        <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>@DateTime.Today.AddDays(3).ToString("dd/MM/yyyy")</td>
+                                    <td>14h - 16h</td>
+                                    <td>Salle de TP</td>
+                                    <td><span class="badge bg-warning">TD</span></td>
+                                    <td>Algorithmique</td>
+                                    <td>M. Admin</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info"><i class="bi bi-eye"></i></button>
+                                        <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendrier des sessions -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Calendrier des Sessions - @DateTime.Now.ToString("MMMM yyyy")</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">Lun</div>
+                                <div class="card-body">
+                                    <h3>@DateTime.Today.AddDays(1).Day</h3>
+                                    <small class="text-success">1 session</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">Mar</div>
+                                <div class="card-body">
+                                    <h3>@DateTime.Today.AddDays(2).Day</h3>
+                                    <small class="text-success">1 session</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">Mer</div>
+                                <div class="card-body">
+                                    <h3>@DateTime.Today.AddDays(3).Day</h3>
+                                    <small class="text-success">1 session</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">Jeu</div>
+                                <div class="card-body">
+                                    <h3>@DateTime.Today.AddDays(4).Day</h3>
+                                    <small class="text-muted">Aucune</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card">
+                                <div class="card-header">Ven</div>
+                                <div class="card-body">
+                                    <h3>@DateTime.Today.AddDays(5).Day</h3>
+                                    <small class="text-muted">Aucune</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

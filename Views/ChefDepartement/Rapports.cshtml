@@ -1,0 +1,289 @@
+@{
+    ViewData["Title"] = "Rapports et Statistiques";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Rapports et Statistiques</h1>
+    
+    <!-- Filtres des rapports -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Générer un rapport</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Type de rapport</label>
+                                <select class="form-control">
+                                    <option value="presence">Rapport de présence</option>
+                                    <option value="sessions">Rapport des sessions</option>
+                                    <option value="etudiants">Rapport des étudiants</option>
+                                    <option value="enseignants">Rapport des enseignants</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Date de début</label>
+                                <input type="date" class="form-control" value="@DateTime.Today.AddMonths(-1).ToString("yyyy-MM-dd")">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Date de fin</label>
+                                <input type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Format</label>
+                                <select class="form-control">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel">Excel</option>
+                                    <option value="html">HTML</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-file-earmark-text"></i> Générer le rapport
+                    </button>
+                    <button class="btn btn-success">
+                        <i class="bi bi-download"></i> Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques principales -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Taux de présence</h6>
+                            <h2>92%</h2>
+                            <small>+5% vs mois dernier</small>
+                        </div>
+                        <div>
+                            <i class="bi bi-graph-up fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Sessions réalisées</h6>
+                            <h2>45</h2>
+                            <small>Sur 48 prévues</small>
+                        </div>
+                        <div>
+                            <i class="bi bi-calendar-check fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Étudiants actifs</h6>
+                            <h2>24</h2>
+                            <small>Sur 26 inscrits</small>
+                        </div>
+                        <div>
+                            <i class="bi bi-people fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Satisfaction</h6>
+                            <h2>4.5/5</h2>
+                            <small>Basé sur 120 avis</small>
+                        </div>
+                        <div>
+                            <i class="bi bi-star fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Présence par mois</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <!-- Graphique simple (à remplacer par un vrai graphique) -->
+                        <div class="mb-3">
+                            @for (int i = 1; i <= 6; i++)
+                            {
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="me-3" style="width: 100px;">Mois @i</div>
+                                    <div class="progress flex-grow-1">
+                                        <div class="progress-bar bg-success" style="width: @(70 + i * 5)%">@(70 + i * 5)%</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Répartition par type de session</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <!-- Graphique circulaire simple -->
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-primary rounded-circle me-2" style="width: 20px; height: 20px;"></div>
+                                        <span>Cours: 40%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-warning rounded-circle me-2" style="width: 20px; height: 20px;"></div>
+                                        <span>TD: 35%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="bg-success rounded-circle me-2" style="width: 20px; height: 20px;"></div>
+                                        <span>TP: 25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <!-- Cercle simulé -->
+                                <div style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#0d6efd 40%, #ffc107 35%, #198754 25%); margin: 0 auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau des performances -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">Top 5 des étudiants</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Étudiant</th>
+                                    <th>Groupe</th>
+                                    <th>Taux de présence</th>
+                                    <th>Sessions suivies</th>
+                                    <th>Performance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-@(i == 1 ? "warning" : i == 2 ? "secondary" : i == 3 ? "danger" : "info")">
+                                                #@i
+                                            </span>
+                                        </td>
+                                        <td>Étudiant @i</td>
+                                        <td>Groupe @(i % 2 == 0 ? "B" : "A")</td>
+                                        <td>@(95 + i)%</td>
+                                        <td>@(45 + i)/48</td>
+                                        <td>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: @(90 + i)%">@(90 + i)%</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export des données -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Export des données</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-file-earmark-pdf fs-1 text-danger mb-3"></i>
+                                    <h5>Rapport PDF</h5>
+                                    <p>Export complet en format PDF</p>
+                                    <button class="btn btn-danger">
+                                        <i class="bi bi-download"></i> Télécharger PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-file-earmark-excel fs-1 text-success mb-3"></i>
+                                    <h5>Données Excel</h5>
+                                    <p>Export des données en Excel</p>
+                                    <button class="btn btn-success">
+                                        <i class="bi bi-download"></i> Télécharger Excel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-graph-up fs-1 text-info mb-3"></i>
+                                    <h5>Graphiques</h5>
+                                    <p>Export des graphiques en image</p>
+                                    <button class="btn btn-info">
+                                        <i class="bi bi-download"></i> Télécharger Images
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

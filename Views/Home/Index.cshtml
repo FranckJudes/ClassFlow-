@@ -1,0 +1,138 @@
+@{
+    ViewData["Title"] = "ClassFlow - Gestion des TD/TP";
+}
+
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-8 text-center">
+            <div class="mb-5">
+                <i class="bi bi-calendar-check display-1 text-primary"></i>
+                <h1 class="display-4 fw-bold text-primary mt-3">Bienvenue sur ClassFlow</h1>
+                <p class="lead">Application web destinée à la gestion des TD et TP au sein du Département d'informatique</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card border-primary h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people fs-1 text-primary mb-3"></i>
+                            <h5 class="card-title">Gestion des Sessions</h5>
+                            <p class="card-text">Planifiez et gérez vos sessions de TD/TP facilement</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-success h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-clipboard-check fs-1 text-success mb-3"></i>
+                            <h5 class="card-title">Fiches de Présence</h5>
+                            <p class="card-text">Marquez et suivez les présences en temps réel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-info h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-calendar-week fs-1 text-info mb-3"></i>
+                            <h5 class="card-title">Planning</h5>
+                            <p class="card-text">Visualisez votre emploi du temps et vos sessions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Accédez à votre espace</h3>
+                    
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Nouveau utilisateur ?</h5>
+                                <p>Créez votre compte pour accéder à toutes les fonctionnalités</p>
+                                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary btn-lg w-100">
+                                    <i class="bi bi-person-plus"></i> Créer un compte
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Déjà inscrit ?</h5>
+                                <p>Connectez-vous pour accéder à votre tableau de bord</p>
+                                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg w-100">
+                                    <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center">
+                            <p class="mb-4">Bienvenue <strong>@User.Identity.Name</strong></p>
+                            <a asp-controller="Home" asp-action="Dashboard" class="btn btn-primary btn-lg">
+                                <i class="bi bi-speedometer2"></i> Accéder au Tableau de Bord
+                            </a>
+                        </div>
+                    }
+
+                    <hr class="my-4">
+
+                    <div class="text-center text-muted">
+                        <small>
+                            <i class="bi bi-info-circle"></i> 
+                            ClassFlow est optimisé pour : Chef de Département, Enseignants, Délégués et Étudiants
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 text-center">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <i class="bi bi-person-badge fs-4"></i>
+                                <h6>Chef Département</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <i class="bi bi-person-workspace fs-4"></i>
+                                <h6>Enseignant</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <i class="bi bi-person-gear fs-4"></i>
+                                <h6>Délégué</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <i class="bi bi-person-video3 fs-4"></i>
+                                <h6>Étudiant</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .min-vh-100 {
+        min-height: 100vh;
+    }
+    .card {
+        transition: transform 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>

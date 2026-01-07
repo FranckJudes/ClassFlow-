@@ -1,0 +1,174 @@
+@{
+    ViewData["Title"] = "Emploi du temps";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Emploi du temps</h1>
+    
+    <!-- Emploi du temps complet -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Emploi du temps - Semaine du @DateTime.Today.ToString("dd/MM/yyyy")</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr class="text-center bg-light">
+                                    <th style="width: 10%">Heure</th>
+                                    <th style="width: 18%">Lundi<br>@DateTime.Today.AddDays(1).ToString("dd/MM")</th>
+                                    <th style="width: 18%">Mardi<br>@DateTime.Today.AddDays(2).ToString("dd/MM")</th>
+                                    <th style="width: 18%">Mercredi<br>@DateTime.Today.AddDays(3).ToString("dd/MM")</th>
+                                    <th style="width: 18%">Jeudi<br>@DateTime.Today.AddDays(4).ToString("dd/MM")</th>
+                                    <th style="width: 18%">Vendredi<br>@DateTime.Today.AddDays(5).ToString("dd/MM")</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center bg-light"><strong>8h-10h</strong></td>
+                                    <td class="text-center table-primary">
+                                        <div class="mb-2"><strong>Génie Logiciel</strong></div>
+                                        <div class="mb-1"><span class="badge bg-primary">Cours</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Amphi</div>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-primary">
+                                        <div class="mb-2"><strong>Anglais</strong></div>
+                                        <div class="mb-1"><span class="badge bg-primary">Cours</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Salle 204</div>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center bg-light"><strong>10h-12h</strong></td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-success">
+                                        <div class="mb-2"><strong>Base données</strong></div>
+                                        <div class="mb-1"><span class="badge bg-success">TP</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Salle Info</div>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-primary">
+                                        <div class="mb-2"><strong>Mathématiques</strong></div>
+                                        <div class="mb-1"><span class="badge bg-primary">Cours</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Amphi</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center bg-light"><strong>14h-16h</strong></td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                    <td class="text-center table-warning">
+                                        <div class="mb-2"><strong>Algorithmique</strong></div>
+                                        <div class="mb-1"><span class="badge bg-warning">TD</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Salle TP</div>
+                                    </td>
+                                    <td class="text-center table-primary">
+                                        <div class="mb-2"><strong>BD Avancée</strong></div>
+                                        <div class="mb-1"><span class="badge bg-primary">Cours</span></div>
+                                        <div class="small"><i class="bi bi-geo-alt"></i> Amphi</div>
+                                    </td>
+                                    <td class="text-center table-secondary">
+                                        <i class="bi bi-dash-lg text-muted"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prochaines sessions -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Prochaines sessions importantes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Session 1</h5>
+                                    <p class="card-text">
+                                        <strong>Date:</strong> @DateTime.Today.AddDays(1).ToString("dd/MM/yyyy")<br>
+                                        <strong>Heure:</strong> 8:00 - 10:00<br>
+                                        <strong>Matière:</strong> Génie Logiciel<br>
+                                        <strong>Salle:</strong> Amphithéâtre
+                                    </p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-primary">Cours</span>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-alarm"></i> Rappel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Session 2</h5>
+                                    <p class="card-text">
+                                        <strong>Date:</strong> @DateTime.Today.AddDays(2).ToString("dd/MM/yyyy")<br>
+                                        <strong>Heure:</strong> 11:00 - 13:00<br>
+                                        <strong>Matière:</strong> Base de données<br>
+                                        <strong>Salle:</strong> Salle d'information
+                                    </p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-success">TP</span>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-alarm"></i> Rappel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Session 3</h5>
+                                    <p class="card-text">
+                                        <strong>Date:</strong> @DateTime.Today.AddDays(3).ToString("dd/MM/yyyy")<br>
+                                        <strong>Heure:</strong> 14:00 - 16:00<br>
+                                        <strong>Matière:</strong> Algorithmique<br>
+                                        <strong>Salle:</strong> Salle de TP
+                                    </p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-warning">TD</span>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-alarm"></i> Rappel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

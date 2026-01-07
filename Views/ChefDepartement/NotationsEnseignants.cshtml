@@ -1,0 +1,172 @@
+@model List<ClassFlow.Models.PresenceEnseignant>
+@{
+    ViewData["Title"] = "Notations des enseignants";
+    var stats = ViewBag.Stats;
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Notations des enseignants par les délégués</h1>
+    <p class="text-muted">Seul le chef de département peut voir ces notations.</p>
+
+    <!-- Statistiques -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h2>@stats?.TotalNotations</h2>
+                    <p>Notations totales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h2>@(stats?.TauxPresence?.ToString("0.0"))%</h2>
+                    <p>Taux de présence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-info text-white">
+                <div class="card-body text-center">
+                    <h2>@(stats?.TauxPonctualite?.ToString("0.0"))%</h2>
+                    <p>Ponctualité</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h2>@(stats?.NoteMoyenne?.ToString("0.1"))/5</h2>
+                    <p>Note moyenne</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des notations -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Toutes les notations (confidentiel)</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date notation</th>
+                                        <th>Délégué</th>
+                                        <th>Enseignant</th>
+                                        <th>Session</th>
+                                        <th>Présence</th>
+                                        <th>Ponctualité</th>
+                                        <th>Note</th>
+                                        <th>Commentaire</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var notation in Model)
+                                    {
+                                        <tr>
+                                            <td>@notation.DateNotation.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                <strong>@notation.Delegue?.FullName</strong><br>
+                                                <small>@notation.Delegue?.Groupe</small>
+                                            </td>
+                                            <td>
+                                                <strong>@notation.Enseignant?.FullName</strong><br>
+                                                <small>@notation.Enseignant?.Specialite</small>
+                                            </td>
+                                            <td>
+                                                @notation.Session?.Date.ToString("dd/MM/yyyy")<br>
+                                                <small>@notation.Session?.Matiere - @notation.Session?.TypeSession</small>
+                                            </td>
+                                            <td>
+                                                @if (notation.EstPresent)
+                                                {
+                                                    <span class="badge bg-success">Présent</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Absent</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (notation.ALEheure)
+                                                {
+                                                    <span class="badge bg-success">À l'heure</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">En retard</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="rating-display">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <span class="star @(i <= notation.NoteDelegue ? "active" : "")">★</span>
+                                                    }
+                                                    <small class="ms-2">(@notation.NoteDelegue/5)</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(notation.Commentaire))
+                                                {
+                                                    <small>@notation.Commentaire</small>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Aucune notation enregistrée par les délégués.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Export des données</h5>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-danger">
+                        <i class="bi bi-file-pdf"></i> Exporter en PDF
+                    </button>
+                    <button class="btn btn-success">
+                        <i class="bi bi-file-excel"></i> Exporter en Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rating-display .star {
+        color: #ccc;
+        font-size: 1rem;
+    }
+    .rating-display .star.active {
+        color: #FFD700;
+    }
+</style>

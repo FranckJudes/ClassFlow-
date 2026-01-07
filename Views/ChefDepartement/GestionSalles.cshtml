@@ -1,0 +1,296 @@
+@{ 
+    ViewData["Title"] = "Gestion des Salles"; 
+} 
+@{
+    ViewData["Title"] = "Gestion des Salles";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Gestion des Salles</h1>
+    
+    <!-- Liste des salles -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Salles disponibles</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Salle 1 -->
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">Amphithéâtre</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Capacité:</strong> 100 places
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Équipement:</strong> Projecteur, Sonorisation
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Disponibilité:</strong> 
+                                        <span class="badge bg-success">Disponible</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Prochaine session:</strong> 
+                                        @DateTime.Today.AddDays(1).ToString("dd/MM/yyyy") 8h-10h
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="bi bi-calendar"></i> Planning
+                                        </button>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i> Modifier
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Salle 2 -->
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0">Salle d'information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Capacité:</strong> 30 postes
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Équipement:</strong> Ordinateurs, Projecteur
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Disponibilité:</strong> 
+                                        <span class="badge bg-success">Disponible</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Prochaine session:</strong> 
+                                        @DateTime.Today.AddDays(2).ToString("dd/MM/yyyy") 11h-13h
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="bi bi-calendar"></i> Planning
+                                        </button>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i> Modifier
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Salle 3 -->
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <div class="card-header bg-warning text-white">
+                                    <h5 class="mb-0">Salle de TP</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <strong>Capacité:</strong> 20 places
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Équipement:</strong> Tables de travail, Évier
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Disponibilité:</strong> 
+                                        <span class="badge bg-success">Disponible</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong>Prochaine session:</strong> 
+                                        @DateTime.Today.AddDays(3).ToString("dd/MM/yyyy") 14h-16h
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="bi bi-calendar"></i> Planning
+                                        </button>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i> Modifier
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Planning des salles -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Planning des salles - @DateTime.Now.ToString("MMMM yyyy")</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Salle</th>
+                                    <th>Lun @DateTime.Today.AddDays(1).Day</th>
+                                    <th>Mar @DateTime.Today.AddDays(2).Day</th>
+                                    <th>Mer @DateTime.Today.AddDays(3).Day</th>
+                                    <th>Jeu @DateTime.Today.AddDays(4).Day</th>
+                                    <th>Ven @DateTime.Today.AddDays(5).Day</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Amphithéâtre</strong></td>
+                                    <td class="table-primary">8h-10h: Génie Logiciel</td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-warning">14h-16h: Réunion</td>
+                                    <td class="table-secondary">Libre</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Salle d'info</strong></td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-success">11h-13h: Base données</td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-info">10h-12h: Python</td>
+                                    <td class="table-secondary">Libre</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Salle de TP</strong></td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-danger">14h-16h: Algorithmique</td>
+                                    <td class="table-secondary">Libre</td>
+                                    <td class="table-warning">9h-11h: Chimie</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ajouter une nouvelle salle -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Ajouter une nouvelle salle</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Nom de la salle</label>
+                                    <input type="text" class="form-control" placeholder="Ex: Salle de conférence">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Capacité</label>
+                                    <input type="number" class="form-control" placeholder="Nombre de places">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Type de salle</label>
+                                    <select class="form-control">
+                                        <option value="amphi">Amphithéâtre</option>
+                                        <option value="info">Salle informatique</option>
+                                        <option value="tp">Salle de TP</option>
+                                        <option value="td">Salle de TD</option>
+                                        <option value="cours">Salle de cours</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Équipement</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="projecteur">
+                                        <label class="form-check-label" for="projecteur">Projecteur</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ordinateurs">
+                                        <label class="form-check-label" for="ordinateurs">Ordinateurs</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sono">
+                                        <label class="form-check-label" for="sono">Sonorisation</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="tableau">
+                                        <label class="form-check-label" for="tableau">Tableau blanc</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Disponibilité</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="dispo" id="dispo1" checked>
+                                        <label class="form-check-label" for="dispo1">Disponible</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="dispo" id="dispo2">
+                                        <label class="form-check-label" for="dispo2">En maintenance</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="dispo" id="dispo3">
+                                        <label class="form-check-label" for="dispo3">Réservée</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-plus-circle"></i> Ajouter la salle
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques des salles -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h2>3</h2>
+                    <p>Salles actives</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h2>150</h2>
+                    <p>Places totales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-info text-white">
+                <div class="card-body text-center">
+                    <h2>85%</h2>
+                    <p>Taux d'occupation</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h2>0</h2>
+                    <p>Salles en maintenance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

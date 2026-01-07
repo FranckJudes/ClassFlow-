@@ -1,0 +1,243 @@
+@using ClassFlow.Models
+@{
+    ViewData["Title"] = "Noter les enseignants";
+    var delegue = ViewBag.Delegue as ApplicationUser;
+    var sessions = ViewBag.Sessions as List<Session>;
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Noter les enseignants</h1>
+    <p class="text-muted">En tant que délégué, vous pouvez noter la présence et la ponctualité des enseignants.</p>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Sessions de la semaine</h5>
+                    <small class="text-light">Semaine du @DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 1).ToString("dd/MM") au @DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek + 7).ToString("dd/MM")</small>
+                </div>
+                <div class="card-body">
+                    @if (sessions != null && sessions.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Heure</th>
+                                        <th>Matière</th>
+                                        <th>Enseignant</th>
+                                        <th>Type</th>
+                                        <th>Salle</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var session in sessions)
+                                    {
+                                        <tr>
+                                            <td>@session.Date.ToString("dd/MM/yyyy")</td>
+                                            <td>@session.HeureDebut.ToString(@"hh\:mm") - @session.HeureFin.ToString(@"hh\:mm")</td>
+                                            <td>@session.Matiere</td>
+                                            <td>
+                                                <strong>@session.Enseignant?.FullName</strong><br>
+                                                <small class="text-muted">@session.Enseignant?.Specialite</small>
+                                            </td>
+                                            <td><span class="badge bg-@(session.TypeSession == "Cours" ? "primary" : session.TypeSession == "TD" ? "warning" : "success")">@session.TypeSession</span></td>
+                                            <td>@session.Salle</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-primary btn-noter" 
+                                                        data-session-id="@session.Id"
+                                                        data-enseignant="@session.Enseignant?.FullName"
+                                                        data-date="@session.Date.ToString("dd/MM/yyyy")"
+                                                        data-heure="@session.HeureDebut.ToString(@"hh\:mm")">
+                                                    <i class="bi bi-pencil-square"></i> Noter
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Aucune session prévue cette semaine.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de notation -->
+    <div class="modal fade" id="notationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Noter l'enseignant</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="notationForm">
+                        <input type="hidden" id="sessionId">
+                        <div class="mb-3">
+                            <label class="form-label">Enseignant</label>
+                            <input type="text" class="form-control" id="enseignantNom" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Session</label>
+                            <input type="text" class="form-control" id="sessionDetails" readonly>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="estPresent" checked>
+                                    <label class="form-check-label" for="estPresent">
+                                        Présent
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="aLEheure" checked>
+                                    <label class="form-check-label" for="aLEheure">
+                                        À l'heure
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Note (1-5)</label>
+                            <div class="rating">
+                                @for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" id="star@i" name="rating" value="@i">
+                                    <label for="star@i" title="@i étoiles">★</label>
+                                }
+                            </div>
+                            <input type="hidden" id="noteDelegue" value="5">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Commentaire</label>
+                            <textarea class="form-control" id="commentaire" rows="3" placeholder="Commentaire optionnel..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="btnEnregistrerNotation">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+        .rating > input {
+            display: none;
+        }
+        .rating > label {
+            position: relative;
+            width: 1.1em;
+            font-size: 2rem;
+            color: #FFD700;
+            cursor: pointer;
+        }
+        .rating > label::before {
+            content: "\2605";
+            position: absolute;
+            opacity: 0;
+        }
+        .rating > label:hover:before,
+        .rating > label:hover ~ label:before {
+            opacity: 1 !important;
+        }
+        .rating > input:checked ~ label:before {
+            opacity: 1;
+        }
+        .rating:hover > input:checked ~ label:before {
+            opacity: 0.4;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Ouvrir le modal de notation
+            $('.btn-noter').click(function() {
+                const sessionId = $(this).data('session-id');
+                const enseignant = $(this).data('enseignant');
+                const date = $(this).data('date');
+                const heure = $(this).data('heure');
+                
+                $('#sessionId').val(sessionId);
+                $('#enseignantNom').val(enseignant);
+                $('#sessionDetails').val(`${date} à ${heure}`);
+                
+                $('#notationModal').modal('show');
+            });
+
+            // Gérer les étoiles de notation
+            $('input[name="rating"]').change(function() {
+                $('#noteDelegue').val($(this).val());
+            });
+
+            // Enregistrer la notation
+            $('#btnEnregistrerNotation').click(function() {
+                const sessionId = $('#sessionId').val();
+                const estPresent = $('#estPresent').is(':checked');
+                const aLEheure = $('#aLEheure').is(':checked');
+                const noteDelegue = $('#noteDelegue').val();
+                const commentaire = $('#commentaire').val();
+
+                $.ajax({
+                    url: '@Url.Action("NoterEnseignant", "Delegue")',
+                    type: 'POST',
+                    data: {
+                        sessionId: sessionId,
+                        estPresent: estPresent,
+                        aLEheure: aLEheure,
+                        noteDelegue: noteDelegue,
+                        commentaire: commentaire
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#notationModal').modal('hide');
+                            showAlert('success', response.message);
+                        } else {
+                            showAlert('danger', response.message);
+                        }
+                    },
+                    error: function() {
+                        showAlert('danger', 'Erreur lors de l\'enregistrement');
+                    }
+                });
+            });
+
+            function showAlert(type, message) {
+                const alertHtml = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                $('.container-fluid').prepend(alertHtml);
+                setTimeout(() => $('.alert').alert('close'), 5000);
+            }
+        });
+    </script>
+}

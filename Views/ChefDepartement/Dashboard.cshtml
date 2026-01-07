@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Dashboard Chef Département";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Bienvenue sur ClassFlow</h1>
+    
+    <!-- Actions rapides -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Actions rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <a href="@Url.Action("GestionSessions")" class="btn btn-outline-primary btn-lg w-100 mb-2">
+                                <i class="bi bi-calendar-plus"></i><br>
+                                Gestion Sessions
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("ListeEtudiants")" class="btn btn-outline-success btn-lg w-100 mb-2">
+                                <i class="bi bi-people"></i><br>
+                                Liste Étudiants
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="@Url.Action("Rapports")" class="btn btn-outline-info btn-lg w-100 mb-2">
+                                <i class="bi bi-graph-up"></i><br>
+                                Rapports
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fiche de présence -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Fiche de présence</h5>
+                    <small class="text-light">Tout cocher</small>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Liste des étudiants</h6>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Présence</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 1; i <= 10; i++)
+                                    {
+                                        <tr>
+                                            <td>Étudiant @i</td>
+                                            <td><input type="checkbox" checked></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <p><strong>24/26</strong> étudiants présents</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Calendrier des sessions</h6>
+                            <div class="row text-center">
+                                <div class="col">
+                                    <div class="card">
+                                        <div class="card-header bg-info text-white">Avril</div>
+                                        <div class="card-body">
+                                            <h3>5</h3>
+                                            <small>Sessions</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <div class="card">
+                                        <div class="card-header bg-success text-white">Mai</div>
+                                        <div class="card-body">
+                                            <h3>1</h3>
+                                            <small>Session</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Planning Décembre 2025 -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Planning - Décembre 2025</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Heures</th>
+                                <th>Salle</th>
+                                <th>Type</th>
+                                <th>Matière</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>27 Décembre</td>
+                                <td>7h - 10h</td>
+                                <td>Amphithéâtre</td>
+                                <td>Cours</td>
+                                <td>Génie Logiciel</td>
+                            </tr>
+                            <tr>
+                                <td>28 Décembre</td>
+                                <td>11h - 16h</td>
+                                <td>Salle d'information</td>
+                                <td>TD</td>
+                                <td>Base de données</td>
+                            </tr>
+                            <tr>
+                                <td>29 Décembre</td>
+                                <td>8h - 12h</td>
+                                <td>Salle de TP</td>
+                                <td>TP</td>
+                                <td>Algorithmique</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gestion des sessions -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">Gestion des sessions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Gestion des salles</h6>
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Amphithéâtre</span>
+                                    <span class="badge bg-primary">Capacité: 100</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Salle d'information</span>
+                                    <span class="badge bg-primary">Places: 30</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Salle de TP</span>
+                                    <span class="badge bg-primary">Places: 20</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Salles disponibles</h6>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="card text-center mb-2">
+                                        <div class="card-body">
+                                            <h5>Salle Info</h5>
+                                            <div class="d-flex justify-content-around">
+                                                <div>
+                                                    <small>TD</small>
+                                                    <div>T1 T2</div>
+                                                </div>
+                                                <div>
+                                                    <small>TP</small>
+                                                    <div>T5 T6</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card text-center mb-2">
+                                        <div class="card-body">
+                                            <h5>Salle TP</h5>
+                                            <div class="d-flex justify-content-around">
+                                                <div>
+                                                    <small>TP</small>
+                                                    <div>T7 T8</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

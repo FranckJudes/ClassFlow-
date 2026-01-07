@@ -1,0 +1,231 @@
+@{
+    ViewData["Title"] = "Planning";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Planning des Sessions</h1>
+    
+    <!-- Filtres du planning -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Filtres du Planning</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Mois</label>
+                                <select class="form-control">
+                                    <option value="1">Janvier</option>
+                                    <option value="2">Février</option>
+                                    <option value="3">Mars</option>
+                                    <option value="4">Avril</option>
+                                    <option value="5">Mai</option>
+                                    <option value="6">Juin</option>
+                                    <option value="7">Juillet</option>
+                                    <option value="8">Août</option>
+                                    <option value="9">Septembre</option>
+                                    <option value="10">Octobre</option>
+                                    <option value="11">Novembre</option>
+                                    <option value="12" selected>Décembre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Année</label>
+                                <select class="form-control">
+                                    <option value="2024">2024</option>
+                                    <option value="2025" selected>2025</option>
+                                    <option value="2026">2026</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Type de session</label>
+                                <select class="form-control">
+                                    <option value="">Tous les types</option>
+                                    <option value="Cours">Cours</option>
+                                    <option value="TD">TD</option>
+                                    <option value="TP">TP</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <label class="form-label">Enseignant</label>
+                                <select class="form-control">
+                                    <option value="">Tous les enseignants</option>
+                                    <option value="1">M. Admin</option>
+                                    <option value="2">Mme. Smith</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-filter"></i> Appliquer les filtres
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Planning Décembre 2025 -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Planning - Décembre 2025</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr class="text-center">
+                                    <th>Date</th>
+                                    <th>Heures</th>
+                                    <th>Salle</th>
+                                    <th>Type</th>
+                                    <th>Matière</th>
+                                    <th>Enseignant</th>
+                                    <th>Étudiants</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>27 Décembre 2025</strong></td>
+                                    <td>7h - 10h</td>
+                                    <td>Amphithéâtre</td>
+                                    <td><span class="badge bg-primary">Cours</span></td>
+                                    <td>Génie Logiciel</td>
+                                    <td>M. Admin</td>
+                                    <td>26/26</td>
+                                    <td><span class="badge bg-success">Terminé</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>28 Décembre 2025</strong></td>
+                                    <td>11h - 16h</td>
+                                    <td>Salle d'information</td>
+                                    <td><span class="badge bg-warning">TD</span></td>
+                                    <td>Base de données</td>
+                                    <td>M. Admin</td>
+                                    <td>24/26</td>
+                                    <td><span class="badge bg-success">Terminé</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>29 Décembre 2025</strong></td>
+                                    <td>8h - 12h</td>
+                                    <td>Salle de TP</td>
+                                    <td><span class="badge bg-success">TP</span></td>
+                                    <td>Algorithmique</td>
+                                    <td>M. Admin</td>
+                                    <td>25/26</td>
+                                    <td><span class="badge bg-success">Terminé</span></td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><strong>@DateTime.Today.AddDays(1).ToString("dd MMMM yyyy")</strong></td>
+                                    <td>8h - 10h</td>
+                                    <td>Amphithéâtre</td>
+                                    <td><span class="badge bg-primary">Cours</span></td>
+                                    <td>Génie Logiciel</td>
+                                    <td>M. Admin</td>
+                                    <td>-</td>
+                                    <td><span class="badge bg-info">À venir</span></td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><strong>@DateTime.Today.AddDays(2).ToString("dd MMMM yyyy")</strong></td>
+                                    <td>11h - 13h</td>
+                                    <td>Salle d'information</td>
+                                    <td><span class="badge bg-success">TP</span></td>
+                                    <td>Base de données</td>
+                                    <td>M. Admin</td>
+                                    <td>-</td>
+                                    <td><span class="badge bg-info">À venir</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue calendrier -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Vue Calendrier</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        @for (int i = 1; i <= 31; i++)
+                        {
+                            if (i <= 5) // Juste pour l'exemple, afficher 5 jours
+                            {
+                                <div class="col-md-2 col-4 mb-3">
+                                    <div class="card @(i == 1 ? "border-primary" : "")">
+                                        <div class="card-header @(i == 1 ? "bg-primary text-white" : "")">
+                                            @DateTime.Today.AddDays(i).ToString("ddd")
+                                        </div>
+                                        <div class="card-body">
+                                            <h5>@DateTime.Today.AddDays(i).Day</h5>
+                                            @if (i <= 3)
+                                            {
+                                                <span class="badge bg-success">1 session</span>
+                                            }
+                                            else
+                                            {
+                                                <small class="text-muted">Aucune</small>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques du planning -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h2>5</h2>
+                    <p>Sessions totales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-success text-white">
+                <div class="card-body text-center">
+                    <h2>3</h2>
+                    <p>Sessions terminées</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-info text-white">
+                <div class="card-body text-center">
+                    <h2>2</h2>
+                    <p>Sessions à venir</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h2>92%</h2>
+                    <p>Taux de présence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

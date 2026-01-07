@@ -1,0 +1,200 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ClassFlow.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClassFlow</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ClassFlow.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        .sidebar a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #f39c12;
+        }
+        .dashboard-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            border-top-left-radius: 10px !important;
+            border-top-right-radius: 10px !important;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+                    <div class="position-sticky pt-3">
+                        <div class="text-center mb-4">
+                            <h3 class="text-white">
+                                <i class="bi bi-calendar-check"></i> ClassFlow
+                            </h3>
+                            <hr class="bg-light" />
+                        </div>
+                        
+                        @{
+                            var user = await UserManager.GetUserAsync(User);
+                        }
+                        <div class="text-center mb-4">
+                            <div class="mb-2">
+                                <i class="bi bi-person-circle fs-1"></i>
+                            </div>
+                            <h6 class="text-white">@user?.FullName</h6>
+                            <small class="text-light">@user?.Role.ToString()</small>
+                        </div>
+                        <hr class="bg-light" />
+
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="Home" asp-action="Index">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                </a>
+                            </li>
+                            
+                            @if (user?.Role == UserRole.ChefDepartement)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="ChefDepartement" asp-action="GestionSessions">
+                                        <i class="bi bi-calendar-week"></i> Gestion des sessions
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="ChefDepartement" asp-action="GestionSalles">
+                                        <i class="bi bi-building"></i> Gestion des salles
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="ChefDepartement" asp-action="ListeEtudiants">
+                                        <i class="bi bi-people"></i> Liste des étudiants
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="ChefDepartement" asp-action="Planning">
+                                        <i class="bi bi-calendar-range"></i> Planning
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="ChefDepartement" asp-action="Rapports">
+                                        <i class="bi bi-graph-up"></i> Rapports
+                                    </a>
+                                </li>
+                            }
+                            else if (user?.Role == UserRole.Enseignant)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Enseignant" asp-action="MesSessions">
+                                        <i class="bi bi-calendar-event"></i> Mes sessions
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Enseignant" asp-action="FichePresence" asp-route-sessionId="1">
+                                        <i class="bi bi-clipboard-check"></i> Fiche de présence
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Enseignant" asp-action="Planning">
+                                        <i class="bi bi-calendar-range"></i> Planning
+                                    </a>
+                                </li>
+                            }
+                            else if (user?.Role == UserRole.Etudiant)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Etudiant" asp-action="EmploiTemps">
+                                        <i class="bi bi-calendar"></i> Emploi du temps
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Etudiant" asp-action="Presences">
+                                        <i class="bi bi-check-circle"></i> Mes présences
+                                    </a>
+                                </li>
+                            }
+                            else if (user?.Role == UserRole.Delegue)
+                            { <li class="nav-item">
+        <a class="nav-link text-white" asp-controller="Delegue" asp-action="NoterEnseignants">
+            <i class="bi bi-clipboard-check"></i> Noter enseignants
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white" asp-controller="Delegue" asp-action="MesNotations">
+            <i class="bi bi-journal-check"></i> Mes notations
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white" asp-controller="Delegue" asp-action="FichePresenceClasse">
+            <i class="bi bi-clipboard-data"></i> Présence classe
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white" asp-controller="Delegue" asp-action="StatistiquesClasse">
+            <i class="bi bi-graph-up"></i> Statistiques
+        </a>
+    </li>
+                            }
+                            
+                            <hr class="bg-light" />
+                            <li class="nav-item">
+                                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" method="post">
+                                    <button type="submit" class="nav-link btn btn-link text-white">
+                                        <i class="bi bi-box-arrow-right"></i> Déconnexion
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            }
+
+            <!-- Main content -->
+            <main class="@(SignInManager.IsSignedIn(User) ? "col-md-9 ms-sm-auto col-lg-10 px-md-4" : "col-12")">
+                <div class="container mt-4">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

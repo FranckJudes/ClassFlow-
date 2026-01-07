@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Fiche de présence - Classe";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Fiche de présence de la classe</h1>
+    
+    <!-- Fiche de présence -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card dashboard-card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Fiche de présence - @DateTime.Now.ToString("dddd dd MMMM yyyy")</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nom de l'étudiant</th>
+                                    <th>Présent</th>
+                                    <th>Heure d'arrivée</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 1; i <= 10; i++)
+                                {
+                                    <tr>
+                                        <td>@i</td>
+                                        <td>Étudiant @i</td>
+                                        <td>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked>
+                                                <label class="form-check-label text-success">
+                                                    Présent
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td>8:00 <span class="badge bg-success">À l'heure</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <button class="btn btn-primary">
+                                <i class="bi bi-save"></i> Enregistrer
+                            </button>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="alert alert-success mb-0">
+                                <strong>Résumé:</strong> 10/10 présents (100%)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
